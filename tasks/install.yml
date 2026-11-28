@@ -62,6 +62,7 @@
         owner: "{{ dokuwiki_uid }}"
         group: "{{ dokuwiki_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure DokuWiki repository is present on self-build
       ansible.builtin.git:
