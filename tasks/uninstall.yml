@@ -65,6 +65,7 @@
               {{ dokuwiki_container_network }}
           register: dokuwiki_network_deletion_result
           changed_when: dokuwiki_container_network in dokuwiki_network_deletion_result.stdout
+          failed_when: dokuwiki_network_deletion_result.rc != 0 and 'not found' not in dokuwiki_network_deletion_result.stderr
 
 - name: Check existence of DokuWiki local data path
   ansible.builtin.stat:
