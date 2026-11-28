@@ -121,6 +121,9 @@
     mode: "0644"
   register: dokuwiki_systemd_service_result
 
+- name: Determine whether DokuWiki container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether DokuWiki needs a restart
   ansible.builtin.set_fact:
     dokuwiki_restart_necessary: >-
@@ -130,4 +133,5 @@
         or dokuwiki_container_image_pull_result_ansible_module.changed | default(false)
         or dokuwiki_container_image_pull_result_command.changed | default(false)
         or dokuwiki_container_image_build_result.changed | default(false)
+        or dokuwiki_container_stale | bool
       }}
