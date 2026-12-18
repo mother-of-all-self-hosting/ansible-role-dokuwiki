@@ -64,6 +64,10 @@ The scenario deliberately picks PHP settings that differ from the container imag
 
 Tests a standard DokuWiki installation with self-building the container image. It does not repeat what the `default` scenario already establishes, and checks what only self-building can get wrong: that the image was built rather than pulled, and that the DokuWiki release inside it is the one `dokuwiki_version` pins. The packaging repository has no per-release branches or tags, so that release is selected through a build argument whose default would otherwise install whatever release is current at build time.
 
+### `default-stale-container`
+
+Tests that DokuWiki is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ## Running
 
 By default it is configured to run the scenarios on Ubuntu 26.04.
