@@ -16,6 +16,8 @@
     - { "old": "dokuwiki_php_memorylimit", "new": "dokuwiki_environment_variables_php_memorylimit" }
     - { "old": "dokuwiki_php_timezone", "new": "dokuwiki_environment_variables_tz" }
     - { "old": "dokuwiki_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "dokuwiki_http_header_xss_protection", "new": "<removed> (deprecated; use dokuwiki_http_header_content_security_policy instead)" }
+    - { "old": "dokuwiki_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required DokuWiki settings not defined
   ansible.builtin.fail:
